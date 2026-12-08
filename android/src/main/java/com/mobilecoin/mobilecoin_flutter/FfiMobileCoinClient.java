@@ -389,6 +389,26 @@ public class FfiMobileCoinClient {
         return returnPayload;
     }
 
+    /**
+     * Returns the status string for {@code result}. Any rejection without its own status returns
+     * {@code INVALID_TRANSACTION}.
+     */
+    static String submitStatusFor(ConsensusCommon.ProposeTxResult result) {
+        switch (result) {
+            case ContainsSpentKeyImage:
+            case ContainsExistingOutputPublicKey:
+                return "INPUT_ALREADY_SPENT";
+            case TxFeeError:
+                return "FEE_ERROR";
+            case MissingMemo:
+                return "MISSING_MEMO";
+            case TombstoneBlockTooFar:
+                return "TOMBSTONE_BLOCK_TOO_FAR";
+            default:
+                return "INVALID_TRANSACTION";
+        }
+    }
+
     public static String sendFunds(int mobileClientId, byte[] serializedTransaction)
             throws SerializationException, JSONException {
         MobileCoinClient mobileCoinClient =
@@ -409,19 +429,7 @@ public class FfiMobileCoinClient {
 
             resultObject.put("blockIndex", e.getBlockIndex());
 
-            switch (result) {
-                case ContainsSpentKeyImage:
-                case ContainsExistingOutputPublicKey:
-                    resultObject.put("status", "INPUT_ALREADY_SPENT");
-                case TxFeeError:
-                    resultObject.put("status", "FEE_ERROR");
-                case MissingMemo:
-                    resultObject.put("status", "MISSING_MEMO");
-                case TombstoneBlockTooFar:
-                    resultObject.put("status", "TOMBSTONE_BLOCK_TOO_FAR");
-                default:
-                    resultObject.put("status", "INVALID_TRANSACTION");
-            }
+            resultObject.put("status", submitStatusFor(result));
         } catch (NetworkException e) {
             resultObject.put("status", "NETWORK_ERROR");
         } catch (AttestationException e) {
