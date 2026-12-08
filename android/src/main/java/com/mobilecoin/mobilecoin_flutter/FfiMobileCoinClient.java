@@ -394,26 +394,19 @@ public class FfiMobileCoinClient {
      * {@code INVALID_TRANSACTION}.
      */
     static String submitStatusFor(ConsensusCommon.ProposeTxResult result) {
-        final String status;
         switch (result) {
             case ContainsSpentKeyImage:
             case ContainsExistingOutputPublicKey:
-                status = "INPUT_ALREADY_SPENT";
-                break;
+                return "INPUT_ALREADY_SPENT";
             case TxFeeError:
-                status = "FEE_ERROR";
-                break;
+                return "FEE_ERROR";
             case MissingMemo:
-                status = "MISSING_MEMO";
-                break;
+                return "MISSING_MEMO";
             case TombstoneBlockTooFar:
-                status = "TOMBSTONE_BLOCK_TOO_FAR";
-                break;
+                return "TOMBSTONE_BLOCK_TOO_FAR";
             default:
-                status = "INVALID_TRANSACTION";
-                break;
+                return "INVALID_TRANSACTION";
         }
-        return status;
     }
 
     public static String sendFunds(int mobileClientId, byte[] serializedTransaction)
