@@ -1,3 +1,8 @@
+## 0.2.1
+
+- Android now reports four consensus rejections under their own status: `FEE_ERROR`, `MISSING_MEMO`, `TOMBSTONE_BLOCK_TOO_FAR` and `INPUT_ALREADY_SPENT`, which covers a spent key image and an existing output public key. Every other rejection stays `INVALID_TRANSACTION`. In 0.2.0 the `switch` in `FfiMobileCoinClient.sendFunds` didn't have a `break`, so each of these reached the plugin as `INVALID_TRANSACTION`.
+- An app that counts `INPUT_ALREADY_SPENT` as a success should take this version together with its change that resubmits the stored signed transaction. Without that change, a send whose input another send spent will show as sent.
+
 ## 0.2.0
 
 - **Breaking.** MistySwap is removed. `MobileCoinConfig.mistyswapUrl`, `ServiceConfig.mistyswapMrEnclave`, the nine `MobileCoinFlutterClient.attestedMistySwapClient*` methods and the generated `mistyswap_common`/`mistyswap_offramp`/`mistyswap_onramp` protos are gone, along with the `mistyswap` Java package, `FfiMistySwap.swift` and their platform-channel handlers. A consumer still naming any of them does not compile; one that already passes `mistyswapUrl: null` drops the argument.
