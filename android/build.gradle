@@ -25,7 +25,7 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 dependencies {
-    implementation 'com.mobilecoin:android-sdk:6.1.5'
+    implementation 'com.mobilecoin:android-sdk:6.1.7'
     testImplementation 'junit:junit:4.13.2'
     // MistysignUri parses through android.net.Uri, which the stub android.jar
     // on the unit-test classpath only throws from.

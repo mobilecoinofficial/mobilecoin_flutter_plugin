@@ -2,6 +2,7 @@
 
 - Android now reports four consensus rejections under their own status: `FEE_ERROR`, `MISSING_MEMO`, `TOMBSTONE_BLOCK_TOO_FAR` and `INPUT_ALREADY_SPENT`, which covers a spent key image and an existing output public key. Every other rejection stays `INVALID_TRANSACTION`. In 0.2.0 the `switch` in `FfiMobileCoinClient.sendFunds` didn't have a `break`, so each of these reached the plugin as `INVALID_TRANSACTION`.
 - An app that counts `INPUT_ALREADY_SPENT` as a success should take this version together with its change that resubmits the stored signed transaction. Without that change, a send whose input another send spent will show as sent.
+- The Android dependency is now `com.mobilecoin:android-sdk` 6.1.7, up from 6.1.5. A fee estimate and `createPendingTransaction` read the coins that the last completed refresh stored, without a Fog request first. When another send from this device or another device spent one of those coins after that refresh, consensus rejects the transaction at `sendFunds` as `INPUT_ALREADY_SPENT`, so the bullet above applies to this case too. A new transaction's tombstone block now follows the consensus block index, which costs one consensus request in each `createPendingTransaction`. The version also contains the `protobuf-javalite` 3.25.8 bump from 6.1.6, which fixes CVE-2024-7254.
 
 ## 0.2.0
 
